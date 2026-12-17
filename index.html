@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国名山大观 · 19 座名山高程与典故</title>
+  <meta name="description" content="以国家测绘局公布高程数据为准的中国名山志：19 座名山的主峰、海拔、位置与文化典故。">
+  <link rel="stylesheet" href="output.css">
+  <style>
+    body { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    .cn-banner { background:#1f2937; color:#e5e7eb; padding:10px 18px; font-size:13px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+    .cn-banner a { color:#93c5fd; text-decoration:underline; }
+    .cn-banner-desc { color:#9ca3af; }
+    .hero-cn { background:linear-gradient(160deg,#0f2d1e 0%,#1b4332 45%,#2d6a4f 100%); color:#fff; padding:76px 24px 68px; text-align:center; }
+    .hero-cn h1 { font-size:44px; margin:0 0 14px; letter-spacing:4px; }
+    .hero-cn p { max-width:720px; margin:0 auto; line-height:1.9; color:#d1e7dd; font-size:16px; }
+    .hero-cn .hero-stats { display:flex; gap:44px; justify-content:center; margin-top:34px; flex-wrap:wrap; }
+    .hero-stat b { display:block; font-size:32px; color:#f0c26a; }
+    .hero-stat span { font-size:13px; color:#b7d7c6; }
+    .sec-cn { max-width:1180px; margin:0 auto; padding:64px 24px; }
+    .sec-title { text-align:center; margin-bottom:12px; }
+    .sec-title h2 { font-size:30px; margin:0 0 10px; letter-spacing:2px; }
+    .sec-title p { color:#6b7280; margin:0; }
+    .peak-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; margin-top:38px; }
+    .peak-card { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:22px; transition:.22s; }
+    .peak-card:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(0,0,0,.09); border-color:#2d6a4f; }
+    .peak-head { display:flex; justify-content:space-between; align-items:center; }
+    .peak-head h3 { font-size:21px; margin:0; }
+    .peak-kind { font-size:12px; background:#eef4f0; color:#2d6a4f; padding:3px 10px; border-radius:20px; }
+    .peak-elev { margin:14px 0 10px; display:flex; align-items:baseline; gap:4px; }
+    .peak-num { font-size:34px; font-weight:700; color:#b45309; }
+    .peak-unit { color:#9ca3af; font-size:14px; }
+    .peak-meta { display:flex; flex-direction:column; gap:3px; font-size:13px; color:#6b7280; }
+    .peak-desc { font-size:14px; line-height:1.85; color:#374151; margin:12px 0 0; border-top:1px solid #f3f4f6; padding-top:12px; }
+    .bar-list { margin-top:34px; background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:26px; }
+    .bar-row { display:grid; grid-template-columns:180px 1fr 90px; gap:14px; align-items:center; margin-bottom:14px; }
+    .bar-label { font-size:15px; font-weight:600; }
+    .bar-sub { display:block; font-size:11px; color:#9ca3af; font-weight:400; }
+    .bar-track { background:#f1f5f9; height:20px; border-radius:10px; overflow:hidden; }
+    .bar-fill { height:100%; background:linear-gradient(90deg,#2d6a4f,#74c69d); border-radius:10px; }
+    .bar-val { font-size:13px; color:#4b5563; text-align:right; }
+    .src-note { max-width:1180px; margin:0 auto; padding:0 24px 60px; font-size:13px; color:#6b7280; line-height:1.9; }
+    .src-note h3 { font-size:16px; color:#111827; margin:0 0 8px; }
+    .src-note ul { padding-left:20px; margin:0; }
+    .src-note a { color:#2563eb; }
+    @media(max-width:640px){ .bar-row { grid-template-columns:110px 1fr 66px; font-size:13px; } .hero-cn h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+  <div class="cn-banner"><span>本站内容基于开源项目 <a href="https://github.com/themesberg/landwind" target="_blank" rel="noopener">themesberg/landwind</a> 改造 · MIT 许可</span><span class="cn-banner-desc">本页结构与样式基于 Landwind 改造，内容为原创编写</span></div>
+
+  <section class="hero-cn">
+    <h1>中国名山大观</h1>
+    <p>十九座名山，十九种脊骨。本站的高程数据取自国家测绘局 2007 年公布的著名风景名胜山峰高程公告，是目前对外发布的官方口径；文化典据则取自各地官方与权威媒体的公开资料。</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>19</b><span>首批公布高程名山</span></div>
+      <div class="hero-stat"><b>3079.3 m</b><span>最高 · 峨眉山金顶</span></div>
+      <div class="hero-stat"><b>247.4 m</b><span>最低 · 龙虎山龙虎峰</span></div>
+      <div class="hero-stat"><b>18</b><span>覆盖省级行政区</span></div>
+    </div>
+  </section>
+
+  <section class="sec-cn">
+    <div class="sec-title">
+      <h2>名山志</h2>
+      <p>每一座山都有自己的位置、主峰与故事</p>
+    </div>
+    <div class="peak-grid">
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>泰山</h3>
+          <span class="peak-kind">东岳</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1532.7</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 玉皇顶</span>
+          <span>山东 · 泰安</span>
+        </div>
+        <p class="peak-desc">五岳之首，历代帝王封禅之地，1987 年列入世界文化与自然双重遗产。天街石阶与日观峰云海为两大看点。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>华山</h3>
+          <span class="peak-kind">西岳</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">2154.9</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 南峰</span>
+          <span>陕西 · 渭南·华阴</span>
+        </div>
+        <p class="peak-desc">五岳最高者，绝壁削成如剑。长空栈道与悬索为现代标识，“自古华山一条路”。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>衡山</h3>
+          <span class="peak-kind">南岳</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1300.2</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 祝融峰</span>
+          <span>湖南 · 衡阳</span>
+        </div>
+        <p class="peak-desc">祝融峰为最高峰，祭祀火神祝融于此。烟云变幻、四季皆宜，佛教道教共处一山。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>恒山</h3>
+          <span class="peak-kind">北岳</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">2016.1</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 天峰岭</span>
+          <span>山西 · 大同·浑源</span>
+        </div>
+        <p class="peak-desc">"人天北柱"。悬空寺建于半崖，恒山庙群与悬空寺构成北岳最著名的景观组合。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>嵩山</h3>
+          <span class="peak-kind">中岳</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1491.7</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 峻极峰</span>
+          <span>河南 · 郑州·登封</span>
+        </div>
+        <p class="peak-desc">少林寺所在。少林功夫、嵩阳书院与古树群使中岳兼具佛教与儒道渊源，"天地之中"遗产核心区。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>五台山</h3>
+          <span class="peak-kind">佛教名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">3061.1</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 北台叶斗峰</span>
+          <span>山西 · 忻州</span>
+        </div>
+        <p class="peak-desc">文殊菩萨道场，汉传佛教四大名山之首。北台最高，台顶望海寺为观日最佳处。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>云台山</h3>
+          <span class="peak-kind">中原名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">624.4</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 玉女峰</span>
+          <span>河南 · 焦作·修武</span>
+        </div>
+        <p class="peak-desc">落差 314 米的红石峡是云台山的招牌，潭瀑峡与泉瀑峡沿溪展开，中原地貌的教科书。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>普陀山</h3>
+          <span class="peak-kind">佛教名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">286.3</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 佛顶山</span>
+          <span>浙江 · 舟山</span>
+        </div>
+        <p class="peak-desc">观世音菩萨道场，中国四大佛教名山之一。佛顶山是全岛最高处，海天佛国为经典意象。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>雁荡山</h3>
+          <span class="peak-kind">东南名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1108.0</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 百岗尖西峰</span>
+          <span>浙江 · 温州·乐清</span>
+        </div>
+        <p class="peak-desc">"东南第一山"。流泉飞瀑与奇峰嶙峋著称，2005 年列入世界地质公园。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>黄山</h3>
+          <span class="peak-kind">文化与自然双遗产</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1864.8</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 莲花峰</span>
+          <span>安徽 · 黄山</span>
+        </div>
+        <p class="peak-desc">奇松、怪石、云海、温泉"四绝"。1990 年列入世界文化与自然双重遗产，迎客松是标志。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>九华山</h3>
+          <span class="peak-kind">佛教名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1344.4</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 十王峰</span>
+          <span>安徽 · 池州</span>
+        </div>
+        <p class="peak-desc">地藏王菩萨道场，与普陀山、五台山、峨眉山并称中国四大佛教名山，"九华一千寺"。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>庐山</h3>
+          <span class="peak-kind">文化名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1473.4</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 汉阳峰</span>
+          <span>江西 · 九江</span>
+        </div>
+        <p class="peak-desc">"不识庐山真面目，只缘身在此山中"。1996 年列入世界文化景观（国家公园），云雾与别墅群是标志。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>井冈山</h3>
+          <span class="peak-kind">革命名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1597.6</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 五指峰</span>
+          <span>江西 · 吉安</span>
+        </div>
+        <p class="peak-desc">中国革命摇篮。毛泽东旧居、黄洋界哨口与五指峰杜鹃林构成红色人文景观。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>三清山</h3>
+          <span class="peak-kind">道教名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1819.9</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 玉京峰</span>
+          <span>江西 · 上饶</span>
+        </div>
+        <p class="peak-desc">三清山是道教信奉的最高三位尊神所居之地。2008 年列入国家公园，花岗岩峰林与道教石刻并存。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>龙虎山</h3>
+          <span class="peak-kind">道教祖庭</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">247.4</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 龙虎峰</span>
+          <span>江西 · 鹰潭</span>
+        </div>
+        <p class="peak-desc">道教丹霞地貌核心区。悬棺沿绝壁排列，向上看是龙虎山，向下看是信江。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>崂山</h3>
+          <span class="peak-kind">海上名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1132.7</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 巨峰</span>
+          <span>山东 · 青岛</span>
+        </div>
+        <p class="peak-desc">"海上名山"。山体直入黄海，渔村与崂山茶相映，中国海岸地貌的独特样本。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>武当山</h3>
+          <span class="peak-kind">道教名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1612.1</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 天柱峰</span>
+          <span>湖北 · 十堰·丹江口</span>
+        </div>
+        <p class="peak-desc">太极发源地。1994 年古建筑群列入世界遗产，金殿、玄岳门与飞升崖构成核心。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>青城山</h3>
+          <span class="peak-kind">道教名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">1260.0</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 老君阁</span>
+          <span>四川 · 成都·都江堰</span>
+        </div>
+        <p class="peak-desc">"青城天下幽"。与都江堰同期列入世界遗产，前者是山，后者是水，构成"青城幽"与"灌口水"。</p>
+      </div>
+      <div class="peak-card">
+        <div class="peak-head">
+          <h3>峨眉山</h3>
+          <span class="peak-kind">佛教名山</span>
+        </div>
+        <div class="peak-elev">
+          <span class="peak-num">3079.3</span>
+          <span class="peak-unit">米</span>
+        </div>
+        <div class="peak-meta">
+          <span>主峰 · 金顶</span>
+          <span>四川 · 乐山</span>
+        </div>
+        <p class="peak-desc">普贤菩萨道场，中国四大佛教名山之一。金顶佛光、日出与云海为"峨眉十景"核心，与乐山大佛同列双遗产。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-cn" style="padding-top:0">
+    <div class="sec-title">
+      <h2>高程对比</h2>
+      <p>按主峰高程从高到低排列（单位：米）</p>
+    </div>
+    <div class="bar-list">
+        <div class="bar-row">
+          <div class="bar-label">峨眉山<span class="bar-sub">四川 · 金顶</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div>
+          <div class="bar-val">3079.3 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">五台山<span class="bar-sub">山西 · 北台叶斗峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:99.4%"></div></div>
+          <div class="bar-val">3061.1 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">华山<span class="bar-sub">陕西 · 南峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:70.0%"></div></div>
+          <div class="bar-val">2154.9 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">恒山<span class="bar-sub">山西 · 天峰岭</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:65.5%"></div></div>
+          <div class="bar-val">2016.1 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">黄山<span class="bar-sub">安徽 · 莲花峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:60.6%"></div></div>
+          <div class="bar-val">1864.8 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">三清山<span class="bar-sub">江西 · 玉京峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:59.1%"></div></div>
+          <div class="bar-val">1819.9 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">武当山<span class="bar-sub">湖北 · 天柱峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:52.4%"></div></div>
+          <div class="bar-val">1612.1 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">井冈山<span class="bar-sub">江西 · 五指峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:51.9%"></div></div>
+          <div class="bar-val">1597.6 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">泰山<span class="bar-sub">山东 · 玉皇顶</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:49.8%"></div></div>
+          <div class="bar-val">1532.7 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">嵩山<span class="bar-sub">河南 · 峻极峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:48.4%"></div></div>
+          <div class="bar-val">1491.7 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">庐山<span class="bar-sub">江西 · 汉阳峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:47.8%"></div></div>
+          <div class="bar-val">1473.4 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">九华山<span class="bar-sub">安徽 · 十王峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:43.7%"></div></div>
+          <div class="bar-val">1344.4 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">衡山<span class="bar-sub">湖南 · 祝融峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:42.2%"></div></div>
+          <div class="bar-val">1300.2 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">青城山<span class="bar-sub">四川 · 老君阁</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:40.9%"></div></div>
+          <div class="bar-val">1260.0 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">崂山<span class="bar-sub">山东 · 巨峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:36.8%"></div></div>
+          <div class="bar-val">1132.7 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">雁荡山<span class="bar-sub">浙江 · 百岗尖西峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:36.0%"></div></div>
+          <div class="bar-val">1108.0 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">云台山<span class="bar-sub">河南 · 玉女峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:20.3%"></div></div>
+          <div class="bar-val">624.4 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">普陀山<span class="bar-sub">浙江 · 佛顶山</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:9.3%"></div></div>
+          <div class="bar-val">286.3 m</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">龙虎山<span class="bar-sub">江西 · 龙虎峰</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:8.0%"></div></div>
+          <div class="bar-val">247.4 m</div>
+        </div>
+    </div>
+  </section>
+
+  <section class="src-note">
+    <h3>数据来源</h3>
+    <ul>
+      <li>山峰高程：国家测绘局、建设部《关于启用泰山等 19 座著名风景名胜山峰高程新数据的公告》（2007-05-09 施行）。</li>
+      <li>山名、位置、文化定位：各地人民政府、人民政府新闻办与国家文物局公开资料；世界遗产属性对照 UNESCO 世界遗产中心名录。</li>
+      <li>本站对模板的改动见 README.md；原项目 LICENSE 完整保留。</li>
+    </ul>
+  </section>
+</body>
+</html>
